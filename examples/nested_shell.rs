@@ -56,7 +56,11 @@ fn run_app(terminal: &mut DefaultTerminal) -> std::io::Result<()> {
     });
 
     let mut reader = pair.master.try_clone_reader().unwrap();
-    let parser = Arc::new(RwLock::new(vt100::Parser::new(size.rows, size.cols, 0)));
+    let parser = Arc::new(RwLock::new(vt100::Parser::new(
+        std::num::NonZeroU16::new(size.rows.max(1)).unwrap(),
+        std::num::NonZeroU16::new(size.cols.max(1)).unwrap(),
+        0,
+    )));
 
     {
         let parser = parser.clone();
@@ -167,7 +171,10 @@ fn run(
                 Event::Mouse(_) => {}
                 Event::Paste(_) => todo!(),
                 Event::Resize(cols, rows) => {
-                    parser.write().unwrap().screen_mut().set_size(rows, cols);
+                    parser.write().unwrap().screen_mut().set_size(
+                        std::num::NonZeroU16::new(rows.max(1)).unwrap(),
+                        std::num::NonZeroU16::new(cols.max(1)).unwrap(),
+                    );
                 }
             }
         }
