@@ -11,7 +11,7 @@ Buffer {
         "│ CHANGELOG.md    flake.lock   rust-toolchain.toml   wezterm                                   │",
         "│ cliff.toml      flake.nix    src                                                              │",
         "│ committed.toml   justfile     target                                                          │",
-        "│tui-term on  main [!?⇡] via ❄️pure (tui-term-env)                                                │", // hidden by multi-width symbols: [(31, " ")]
+        "│tui-term on  main [!?⇡] via ❄️ pure (tui-term-env)                                               │", // hidden by multi-width symbols: [(31, " ")]
         "│❯                                                                                                 │",
         "│                                                                                                  │",
         "│█                                                                                                 │",
@@ -53,7 +53,7 @@ Buffer {
         x: 30, y: 6, fg: Indexed(4), bg: Reset, underline: Reset, modifier: BOLD,
         x: 31, y: 6, fg: Reset, bg: Reset, underline: Reset, modifier: NONE,
         x: 32, y: 6, fg: Indexed(4), bg: Reset, underline: Reset, modifier: BOLD,
-        x: 51, y: 6, fg: Reset, bg: Reset, underline: Reset, modifier: NONE,
+        x: 52, y: 6, fg: Reset, bg: Reset, underline: Reset, modifier: NONE,
         x: 1, y: 7, fg: Indexed(2), bg: Reset, underline: Reset, modifier: BOLD,
         x: 2, y: 7, fg: Reset, bg: Reset, underline: Reset, modifier: NONE,
         x: 1, y: 9, fg: Gray, bg: Reset, underline: Reset, modifier: NONE,
