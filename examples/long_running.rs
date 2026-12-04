@@ -45,7 +45,11 @@ fn run_app(terminal: &mut DefaultTerminal) -> std::io::Result<()> {
     });
 
     let mut reader = pair.master.try_clone_reader().unwrap();
-    let parser = Arc::new(RwLock::new(vt100::Parser::new(24, 80, 0)));
+    let parser = Arc::new(RwLock::new(vt100::Parser::new(
+        24.try_into().unwrap(),
+        80.try_into().unwrap(),
+        0,
+    )));
 
     {
         let parser = parser.clone();

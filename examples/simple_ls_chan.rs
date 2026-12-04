@@ -44,7 +44,11 @@ fn run_app(terminal: &mut DefaultTerminal) -> std::io::Result<()> {
 
     let (tx, rx) = channel();
     let mut reader = pair.master.try_clone_reader().unwrap();
-    let mut parser = vt100::Parser::new(size.rows - 1, size.cols - 1, 0);
+    let mut parser = vt100::Parser::new(
+        std::num::NonZeroU16::new(size.rows.saturating_sub(1).max(1)).unwrap(),
+        std::num::NonZeroU16::new(size.cols.saturating_sub(1).max(1)).unwrap(),
+        0,
+    );
 
     std::thread::spawn(move || {
         // Consume the output from the child

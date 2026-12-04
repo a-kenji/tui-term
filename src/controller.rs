@@ -44,8 +44,8 @@ impl Controller {
         drop(pair.slave);
         let mut reader = pair.master.try_clone_reader().unwrap();
         let parser = Arc::new(RwLock::new(vt100::Parser::new(
-            self.size.rows,
-            self.size.cols,
+            std::num::NonZeroU16::new(self.size.rows.max(1)).unwrap(),
+            std::num::NonZeroU16::new(self.size.cols.max(1)).unwrap(),
             0,
         )));
         {

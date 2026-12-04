@@ -79,7 +79,7 @@ mod tests {
 
     #[test]
     fn cursor_position_offset_by_scrollback() {
-        let mut parser = vt100::Parser::new(6, 80, 20);
+        let mut parser = vt100::Parser::new(6.try_into().unwrap(), 80.try_into().unwrap(), 20);
         for i in 0..9 {
             parser.process(format!("line {i}\r\n").as_bytes());
         }
@@ -92,7 +92,7 @@ mod tests {
 
     #[test]
     fn cursor_position_offset_preserves_col() {
-        let mut parser = vt100::Parser::new(6, 80, 20);
+        let mut parser = vt100::Parser::new(6.try_into().unwrap(), 80.try_into().unwrap(), 20);
         for i in 0..9 {
             parser.process(format!("line {i}\r\n").as_bytes());
         }
@@ -108,7 +108,7 @@ mod tests {
 
     #[test]
     fn cursor_position_off_screen_with_full_scrollback() {
-        let mut parser = vt100::Parser::new(4, 80, 20);
+        let mut parser = vt100::Parser::new(4.try_into().unwrap(), 80.try_into().unwrap(), 20);
         for i in 0..10 {
             parser.process(format!("line {i}\r\n").as_bytes());
         }
