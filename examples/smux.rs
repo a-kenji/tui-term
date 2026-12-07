@@ -213,15 +213,15 @@ impl PtyPane {
         let pty_system = native_pty_system();
         let pty_pair = pty_system
             .openpty(PtySize {
-                rows: size.rows - 4,
-                cols: size.cols - 4,
+                rows: size.rows.saturating_sub(4).max(1),
+                cols: size.cols.saturating_sub(4).max(1),
                 pixel_width: 0,
                 pixel_height: 0,
             })
             .unwrap();
         let parser = Arc::new(RwLock::new(vt100::Parser::new(
-            size.rows - 4,
-            size.cols - 4,
+            std::num::NonZeroU16::new(size.rows.saturating_sub(4).max(1)).unwrap(),
+            std::num::NonZeroU16::new(size.cols.saturating_sub(4).max(1)).unwrap(),
             0,
         )));
         let exited = Arc::new(AtomicBool::new(false));
@@ -280,15 +280,14 @@ impl PtyPane {
     }
 
     fn resize(&self, size: Size) {
-        self.parser
-            .write()
-            .unwrap()
-            .screen_mut()
-            .set_size(size.rows - 4, size.cols - 4);
+        self.parser.write().unwrap().screen_mut().set_size(
+            std::num::NonZeroU16::new(size.rows.saturating_sub(4).max(1)).unwrap(),
+            std::num::NonZeroU16::new(size.cols.saturating_sub(4).max(1)).unwrap(),
+        );
         self.master_pty
             .resize(PtySize {
-                rows: size.rows - 4,
-                cols: size.cols - 4,
+                rows: size.rows.saturating_sub(4).max(1),
+                cols: size.cols.saturating_sub(4).max(1),
                 pixel_width: 0,
                 pixel_height: 0,
             })

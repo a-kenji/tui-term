@@ -24,7 +24,7 @@
 //! use tui_term::widget::PseudoTerminal;
 //! use vt100::Parser;
 //!
-//! let mut parser = vt100::Parser::new(24, 80, 0);
+//! let mut parser = vt100::Parser::new(24.try_into().unwrap(), 80.try_into().unwrap(), 0);
 //! let pseudo_term = PseudoTerminal::new(parser.screen())
 //!     .block(Block::default().title("Terminal").borders(Borders::ALL))
 //!     .style(
